@@ -1,15 +1,17 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppShell } from './shell';
-import { HistoryRoute } from '../routes/History';
-import { HomeRoute } from '../routes/Home';
-import { LearnRoute } from '../routes/Learn';
-import { MarketsRoute } from '../routes/Markets';
-import { OrdersRoute } from '../routes/Orders';
-import { PortfolioRoute } from '../routes/Portfolio';
-import { SearchRoute } from '../routes/Search';
-import { SettingsRoute } from '../routes/Settings';
-import { SymbolRoute } from '../routes/Symbol';
-import { WatchlistsRoute } from '../routes/Watchlists';
+
+const HistoryRoute = lazy(() => import('../routes/History').then((module) => ({ default: module.HistoryRoute })));
+const HomeRoute = lazy(() => import('../routes/Home').then((module) => ({ default: module.HomeRoute })));
+const LearnRoute = lazy(() => import('../routes/Learn').then((module) => ({ default: module.LearnRoute })));
+const MarketsRoute = lazy(() => import('../routes/Markets').then((module) => ({ default: module.MarketsRoute })));
+const OrdersRoute = lazy(() => import('../routes/Orders').then((module) => ({ default: module.OrdersRoute })));
+const PortfolioRoute = lazy(() => import('../routes/Portfolio').then((module) => ({ default: module.PortfolioRoute })));
+const SearchRoute = lazy(() => import('../routes/Search').then((module) => ({ default: module.SearchRoute })));
+const SettingsRoute = lazy(() => import('../routes/Settings').then((module) => ({ default: module.SettingsRoute })));
+const SymbolRoute = lazy(() => import('../routes/Symbol').then((module) => ({ default: module.SymbolRoute })));
+const WatchlistsRoute = lazy(() => import('../routes/Watchlists').then((module) => ({ default: module.WatchlistsRoute })));
 
 export const router = createBrowserRouter([
   {

@@ -55,6 +55,27 @@ export function OrderTicket({ ticker }: { ticker: string }) {
       setReviewOrder(null);
       return;
     }
+    if (result.order.side === 'buy' && Math.abs(result.cashDelta) > account.cash) {
+      const rejected: Order = {
+        ...result.order,
+        status: 'rejected',
+        note: 'Insufficient buying power for this paper order.'
+      };
+      updateState({
+        orders: [rejected, ...orders],
+        activity: [
+          {
+            id: `act-${rejected.id}`,
+            type: 'order',
+            title: `Rejected ${rejected.ticker} buy`,
+            createdAt: rejected.createdAt
+          },
+          ...activity
+        ]
+      });
+      setReviewOrder(null);
+      return;
+    }
     const trade = applyTrade(account, lots, result.order, result.fill, result.cashDelta);
     updateState({
       account: trade.account,

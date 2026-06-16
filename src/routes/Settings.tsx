@@ -1,11 +1,27 @@
 import { useAppStore } from '../app/store';
 import { deleteAllLocalData } from '../data/repo/localRepo';
 import { syncPortfolio, supabaseSyncEnabled } from '../data/sync/supabase';
+import { exportRows, toCsv } from '../lib/exportCsv';
 
 export function SettingsRoute() {
   const account = useAppStore((state) => state.account);
+  const orders = useAppStore((state) => state.orders);
+  const fills = useAppStore((state) => state.fills);
+  const lots = useAppStore((state) => state.lots);
+  const activity = useAppStore((state) => state.activity);
   const setTheme = useAppStore((state) => state.setTheme);
   const updateState = useAppStore((state) => state.updateState);
+
+  async function exportData() {
+    const rows = exportRows({ orders, fills, lots, activity });
+    const csv = await csvFromWorker(rows);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'stockpilot-activity.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   return (
     <div className="stack">
@@ -41,10 +57,32 @@ export function SettingsRoute() {
         <button type="button" className="secondary" onClick={() => void syncPortfolio()}>
           Sync status: {supabaseSyncEnabled ? 'enabled' : 'disabled'}
         </button>
+        <button type="button" className="secondary" onClick={() => void exportData()}>
+          Export CSV
+        </button>
         <button type="button" className="danger" onClick={() => void deleteAllLocalData()}>
           Delete all local data
         </button>
       </section>
     </div>
   );
+}
+
+function csvFromWorker(rows: Record<string, unknown>[]) {
+  if (typeof Worker === 'undefined') return Promise.resolve(toCsv(rows));
+
+  return new Promise<string>((resolve) => {
+    const worker = new Worker(new URL('../workers/export.worker.ts', import.meta.url), {
+      type: 'module'
+    });
+    worker.onmessage = (event) => {
+      resolve(event.data);
+      worker.terminate();
+    };
+    worker.onerror = () => {
+      resolve(toCsv(rows));
+      worker.terminate();
+    };
+    worker.postMessage(rows);
+  });
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useAppStore } from './store';
 import { Footer } from '../components/system/Footer';
@@ -18,7 +18,9 @@ export function AppShell() {
     <div className="app-shell">
       <NavBar />
       <main>
-        <Outlet />
+        <Suspense fallback={<div className="panel">Loading...</div>}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <ShortcutOverlay />

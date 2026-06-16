@@ -1,6 +1,7 @@
 import type { Quote } from '../types/market';
 import type { Fill, Order, OrderSide, OrderType, TimeInForce } from '../types/trading';
 import { calculateFees, zeroFeeConfig } from './fees';
+import { isCryptoTicker, isRegularMarketOpen } from '../lib/session';
 
 export interface OrderInput {
   ticker: string;
@@ -41,6 +42,12 @@ export function createOrder(input: OrderInput, quote: Quote): Order {
 
 export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4): FillResult {
   if (order.status !== 'open') return { order, cashDelta: 0 };
+  if (!order.extendedHours && !isCryptoTicker(order.ticker) && !isRegularMarketOpen()) {
+    return {
+      order: { ...order, note: 'Queued for the next regular market session.' },
+      cashDelta: 0
+    };
+  }
   if (!shouldFill(order, quote)) return { order, cashDelta: 0 };
 
   const direction = order.side === 'buy' ? 1 : -1;

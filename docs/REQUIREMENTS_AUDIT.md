@@ -2,7 +2,7 @@
 
 Source: StockPilot paper-trading app prompt supplied on 2026-06-16.
 
-Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
+Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
 
 ## Hard Rules
 
@@ -25,8 +25,8 @@ Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
 | News and calendars | PARTIAL | Mock news and one calendar event exist. |
 | Streaming WebSocket with polling fallback | PARTIAL | Polling adapter exists; WebSocket transport is not implemented. |
 | TanStack Query caching | PASS | Routes use query keys and stale times in `src/hooks/useMarket.ts`. |
-| IndexedDB query persister | FAIL | App state uses IndexedDB, but TanStack Query persistence is not wired. |
-| Rate-limit token bucket and circuit breaker | FAIL | No provider-level rate limiter exists. |
+| IndexedDB query persister | PASS | TanStack Query persistence is wired through `src/data/repo/queryPersister.ts`. |
+| Rate-limit token bucket and circuit breaker | PASS | `guardProvider` wraps provider calls with a token bucket and temporary circuit breaker. |
 
 ## Routes and UI
 
@@ -54,15 +54,15 @@ Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
 | Day and GTC | PASS | Order ticket captures both. |
 | Fractional shares and crypto | PARTIAL | Types and inputs allow fractional quantities; portfolio constraints are minimal. |
 | Slippage and delay | PARTIAL | Slippage is implemented; fill timestamp simulates delay but no async scheduler exists. |
-| Outside-market-hours queue | FAIL | Market-hours calendar is not implemented. |
+| Outside-market-hours queue | PARTIAL | Stock orders are left open outside regular hours unless extended-hours is enabled; there is no next-open scheduler yet. |
 | Instant settlement | PASS | Fills adjust cash immediately. |
 | T+2 feature flag | PARTIAL | Strict realism setting exists; settlement mode is not implemented. |
 | Commission and fee simulation | PARTIAL | Fee calculator exists with zero defaults; settings UI does not configure fees. |
 | Buying power | PARTIAL | Cash buying power is shown; insufficient-funds rejection is not enforced. |
-| Crypto 24/7 behavior | FAIL | Crypto-specific market schedule is not implemented. |
+| Crypto 24/7 behavior | PASS | Crypto tickers bypass regular stock market-hours checks. |
 | Review screen | PASS | `ReviewSheet` shows order details before confirmation. |
 | FIFO lots and average cost views | PARTIAL | FIFO lots and average cost aggregation exist; user-selectable views do not. |
-| CSV export | FAIL | Worker shell exists but no user export flow is wired. |
+| CSV export | PASS | Settings exports orders, fills, lots, and activity through the export worker. |
 
 ## UX, Performance, and Privacy
 
@@ -72,8 +72,8 @@ Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
 | Restrained motion and reduced-motion support | PASS | CSS includes reduced-motion handling. |
 | Keyboard shortcuts | PARTIAL | Main navigation shortcuts and search focus exist; buy/sell and full overlay are incomplete. |
 | Command palette | PARTIAL | Search command exists; full quick-switch behavior is not implemented. |
-| Route-level code splitting | FAIL | Routes are statically imported. |
-| Lazy chart library | FAIL | Lightweight Charts dependency is installed but not lazily used. |
+| Route-level code splitting | PASS | Routes are loaded with `React.lazy`, producing separate route chunks. |
+| Lazy chart library | PASS | `PriceChart` dynamically imports `lightweight-charts`, producing a separate chart chunk. |
 | Workers for cost basis and export | PARTIAL | Worker files exist; routes do not dispatch to them. |
 | Offline shell and PWA | PASS | Vite PWA generates manifest and service worker. |
 | Anonymous local-first storage | PASS | IndexedDB stores local paper-account state. |
@@ -92,8 +92,8 @@ Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
 | Issue templates, PR template, Dependabot, CODEOWNERS | PASS | GitHub metadata exists. |
 | MIT license | PASS | `LICENSE` uses the configured git user name. |
 | Docs set | PASS | README, architecture, engine, providers, disclaimer, privacy, security, contributing, and changelog exist. |
-| pnpm lockfile | FAIL | `pnpm-lock.yaml` is missing because pnpm was not available locally; npm generated `package-lock.json`. |
-| Playwright happy-path verification | FAIL | Spec file exists but browser execution was not verified. |
+| pnpm lockfile | PASS | `pnpm-lock.yaml` is generated with pnpm 9.15.4. |
+| Playwright happy-path verification | PASS | Chromium E2E passed locally. |
 | Lighthouse targets | FAIL | No Lighthouse run or budget is configured. |
 
 ## Fixes Made During Humanization
@@ -101,3 +101,4 @@ Summary: 26 PASS, 30 PARTIAL, 13 FAIL.
 - Replaced generated-sounding README wording around provider adapters.
 - Replaced the text-only `public/og.png` placeholder with a real PNG image.
 - Added this audit instead of pushing a partially complete implementation as if it met the full spec.
+- Added route-level code splitting, query cache persistence, provider rate-limit/circuit-breaker wrapping, market-hours handling, crypto 24/7 fills, CSV export, a pnpm lockfile, and verified Playwright E2E.

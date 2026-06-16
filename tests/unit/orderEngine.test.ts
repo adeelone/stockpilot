@@ -6,7 +6,7 @@ describe('order engine', () => {
   it('fills market orders with slippage', () => {
     const quote = makeQuote('AAPL', 1);
     const order = createOrder(
-      { ticker: 'AAPL', side: 'buy', type: 'market', quantity: 1, timeInForce: 'day', extendedHours: false },
+      { ticker: 'AAPL', side: 'buy', type: 'market', quantity: 1, timeInForce: 'day', extendedHours: true },
       quote
     );
     const result = evaluateOrder(order, quote);
@@ -26,7 +26,7 @@ describe('order engine', () => {
         quantity: 1,
         limitPrice: quote.price + 1,
         timeInForce: 'gtc',
-        extendedHours: false
+        extendedHours: true
       },
       quote
     );
@@ -45,11 +45,21 @@ describe('order engine', () => {
         stopPrice: quote.price - 5,
         limitPrice: quote.price - 1,
         timeInForce: 'gtc',
-        extendedHours: false
+        extendedHours: true
       },
       quote
     );
 
     expect(shouldFill(order, quote)).toBe(false);
+  });
+
+  it('lets crypto fill outside regular stock market hours', () => {
+    const quote = makeQuote('BTC', 1);
+    const order = createOrder(
+      { ticker: 'BTC', side: 'buy', type: 'market', quantity: 0.01, timeInForce: 'day', extendedHours: false },
+      quote
+    );
+
+    expect(evaluateOrder(order, quote).order.status).toBe('filled');
   });
 });

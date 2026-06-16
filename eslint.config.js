@@ -28,6 +28,8 @@ export default [
         clearInterval: 'readonly',
         fetch: 'readonly',
         URL: 'readonly',
+        Blob: 'readonly',
+        Worker: 'readonly',
         WorkerGlobalScope: 'readonly',
         self: 'readonly',
         console: 'readonly'
