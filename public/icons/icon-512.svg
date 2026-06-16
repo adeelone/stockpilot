@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#10161f"/>
+  <path d="M112 326 208 230l64 64 128-154" fill="none" stroke="#7cd7b0" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="402" fill="#edf4f2" font-family="Arial, sans-serif" font-size="92" font-weight="800">SP</text>
+</svg>

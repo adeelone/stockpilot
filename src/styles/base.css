@@ -1,0 +1,679 @@
+:root {
+  color-scheme: dark;
+  --bg: #10161f;
+  --panel: #151d28;
+  --panel-2: #1b2633;
+  --text: #edf4f2;
+  --muted: #91a2ac;
+  --border: #283746;
+  --accent: #7cd7b0;
+  --accent-2: #72a7ff;
+  --danger: #ff7f7f;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7f9;
+  --panel: #ffffff;
+  --panel-2: #eef3f6;
+  --text: #10161f;
+  --muted: #66737d;
+  --border: #dbe4ea;
+  --shadow: 0 16px 40px rgba(21, 31, 43, 0.1);
+}
+
+:root[data-theme='black'] {
+  --bg: #000000;
+  --panel: #080b0e;
+  --panel-2: #10161f;
+  --border: #1c2732;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #07110d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+button.danger {
+  background: rgba(255, 127, 127, 0.16);
+  color: var(--danger);
+  border: 1px solid rgba(255, 127, 127, 0.35);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+main {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 24px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.topbar nav,
+.command,
+.icon-text,
+.action-row,
+.segmented,
+.overlay-row {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  font-weight: 900;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #07110d;
+}
+
+.command {
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.command input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+kbd {
+  color: var(--muted);
+}
+
+.topbar nav {
+  gap: 4px;
+}
+
+.topbar nav a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.topbar nav a.active {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.icon-button {
+  display: grid;
+  width: 42px;
+  min-width: 42px;
+  place-items: center;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.footer {
+  padding: 18px 24px 32px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.page-grid,
+.symbol-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+}
+
+.symbol-main,
+.symbol-side,
+.stack,
+.rail {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.hero-panel,
+.panel,
+.order-ticket,
+.empty-state {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.hero-panel {
+  padding: 24px;
+}
+
+.panel,
+.order-ticket,
+.empty-state {
+  padding: 18px;
+}
+
+.page-header h1,
+.hero-panel h1,
+.ticker-header h1 {
+  margin: 0;
+  line-height: 1.04;
+}
+
+.hero-panel h1 {
+  font-size: clamp(2.2rem, 8vw, 5.8rem);
+}
+
+.page-header p,
+.hero-panel p,
+.ticker-header p,
+.panel p {
+  color: var(--muted);
+}
+
+.chart-panel {
+  display: grid;
+  gap: 16px;
+  min-height: 390px;
+  margin-top: 24px;
+}
+
+.chart-toolbar {
+  display: grid;
+  gap: 12px;
+}
+
+.segmented {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.segmented button {
+  min-height: 34px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.segmented button.active {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.segmented.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.segmented.compact {
+  width: fit-content;
+}
+
+.overlay-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-pill,
+.check-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.check-pill {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.chart-body {
+  position: relative;
+  min-height: 260px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 100% 25%, 12.5% 100%;
+}
+
+.sparkline {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  color: var(--accent);
+}
+
+.chart-readout {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.chart-readout span {
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.positive {
+  color: var(--accent);
+}
+
+.negative {
+  color: var(--danger);
+}
+
+.neutral {
+  color: var(--muted);
+}
+
+.watchlist-row,
+.quote-row,
+.watch-row,
+.activity-row,
+.news-list,
+.settings-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.watchlist-row {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+}
+
+.watchlist-row a,
+.quote-row,
+.watch-row,
+.activity-row,
+.news-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.quote-row,
+.activity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-grid,
+.cards-grid,
+.metric-grid,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.market-card,
+.metric-grid > div,
+.stats-grid > div {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.market-card strong,
+.metric-grid strong,
+.stats-grid strong {
+  font-size: 1.4rem;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.heatmap div {
+  min-height: calc(var(--weight) * 28px);
+  padding: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) calc(var(--weight) * 10%), var(--panel-2));
+  color: #07110d;
+  font-weight: 800;
+}
+
+.ticker-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+}
+
+.price-block {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+
+.price-block strong {
+  font-size: 2.2rem;
+}
+
+.action-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.icon-text {
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.meta-grid,
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+dt,
+.stats-grid span,
+.metric-grid span,
+.field span {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.order-ticket {
+  position: sticky;
+  top: 88px;
+}
+
+.order-ticket h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.order-ticket form,
+.field,
+.ticket-summary {
+  display: grid;
+  gap: 10px;
+}
+
+.field input,
+.field select,
+.stepper input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  gap: 6px;
+}
+
+.ticket-summary {
+  grid-template-columns: 1fr auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.modal {
+  width: min(520px, 100%);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.status.filled {
+  color: var(--accent);
+}
+
+.allocation {
+  display: grid;
+  gap: 12px;
+}
+
+.allocation div {
+  display: grid;
+  grid-template-columns: 90px minmax(120px, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+meter {
+  width: 100%;
+  height: 12px;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+}
+
+.shortcut-grid span {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.skeleton {
+  min-height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--panel), var(--panel-2), var(--panel));
+  background-size: 200% 100%;
+  animation: pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .command {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .topbar nav {
+    overflow-x: auto;
+    grid-column: 1 / -1;
+    order: 4;
+  }
+
+  .page-grid,
+  .symbol-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .order-ticket {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  main,
+  .topbar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .topbar nav a span,
+  .brand span:last-child {
+    display: none;
+  }
+
+  .ticker-header,
+  .actions {
+    display: grid;
+    text-align: left;
+  }
+
+  .price-block {
+    text-align: left;
+  }
+
+  .quote-row,
+  .activity-row,
+  .allocation div {
+    grid-template-columns: 1fr;
+  }
+
+  .order-ticket {
+    margin: 0 -14px;
+    border-radius: 8px 8px 0 0;
+  }
+}
