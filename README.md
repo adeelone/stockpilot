@@ -42,7 +42,7 @@ Copy `.env.example` and set provider values. API secrets must live in server-sid
 
 ## Data Providers
 
-Providers are abstracted behind `MarketProvider` in `src/data/providers`. The default mock provider is deterministic. Finnhub, Alpha Vantage, and CoinGecko adapters are scaffolded so live transport can be added behind a server proxy without changing route code.
+Providers are abstracted behind `MarketProvider` in `src/data/providers`. The default mock provider is deterministic. Finnhub, Alpha Vantage, and CoinGecko adapters are present so live transport can be added behind a server proxy without changing route code.
 
 ## Assumptions
 
@@ -68,6 +68,6 @@ Run `pnpm build`, then publish `dist` through a Pages workflow or a static deplo
 ## Known Limitations
 
 - Live provider HTTP calls are intentionally stubbed until a server-side key proxy exists.
-- The social preview image is a placeholder.
-- Playwright is scaffolded but browser binaries may need installation in a fresh machine.
+- The social preview image is basic and should be replaced before a public launch.
+- Playwright browser binaries may need installation in a fresh machine.
 - Next steps: options paper-trading, multi-account cohorts or leagues, native app via Capacitor, authorized partner broker hooks, tax-lot harvesting simulation, and privacy-controlled leaderboards.
