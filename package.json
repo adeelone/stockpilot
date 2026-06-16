@@ -17,7 +17,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.81.5",
+    "@tanstack/react-query": "5.101.0",
     "@tanstack/react-query-persist-client": "5.81.5",
     "idb": "8.0.3",
     "lightweight-charts": "5.0.8",
