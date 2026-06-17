@@ -355,7 +355,8 @@ kbd {
 .watch-row,
 .activity-row,
 .news-list,
-.settings-panel {
+.settings-panel,
+.inline-form {
   display: grid;
   gap: 10px;
 }
@@ -381,6 +382,32 @@ kbd {
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 12px;
+}
+
+.watch-row {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+
+.mini-button {
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.inline-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.inline-form input {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
 }
 
 .market-grid,
@@ -504,6 +531,12 @@ dd {
   display: grid;
   grid-template-columns: 42px 1fr 42px;
   gap: 6px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
 }
 
 .ticket-summary {
@@ -668,6 +701,8 @@ meter {
 
   .quote-row,
   .activity-row,
+  .watch-row,
+  .inline-form,
   .allocation div {
     grid-template-columns: 1fr;
   }

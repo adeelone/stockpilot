@@ -20,10 +20,20 @@ export const defaultState: PersistedState = {
     cash: 10000,
     starterCash: 10000,
     language: 'en',
+    region: 'US',
     theme: 'dark',
+    provider: 'mock',
+    defaultOrderType: 'market',
+    lotMethod: 'fifo',
     strictRealism: false,
     educationalMode: true,
-    benchmark: 'SPY'
+    benchmark: 'SPY',
+    feeConfig: {
+      commission: 0,
+      secFeeBps: 0,
+      tafPerShare: 0
+    },
+    marginSim: false
   },
   orders: [],
   fills: [],
@@ -55,7 +65,20 @@ async function db() {
 
 export async function loadState(): Promise<PersistedState> {
   const database = await db();
-  return (await database.get('state', 'current')) ?? defaultState;
+  const saved = (await database.get('state', 'current')) as PersistedState | undefined;
+  if (!saved) return defaultState;
+  return {
+    ...defaultState,
+    ...saved,
+    account: {
+      ...defaultState.account,
+      ...saved.account,
+      feeConfig: {
+        ...defaultState.account.feeConfig,
+        ...saved.account?.feeConfig
+      }
+    }
+  };
 }
 
 export async function saveState(state: PersistedState) {

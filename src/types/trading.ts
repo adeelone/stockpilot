@@ -9,10 +9,20 @@ export interface Account {
   cash: number;
   starterCash: number;
   language: 'en' | 'es';
+  region: 'US' | 'ES';
   theme: 'light' | 'dark' | 'black';
+  provider: 'mock' | 'finnhub' | 'alphavantage';
+  defaultOrderType: OrderType;
+  lotMethod: LotMethod;
   strictRealism: boolean;
   educationalMode: boolean;
   benchmark: string;
+  feeConfig: {
+    commission: number;
+    secFeeBps: number;
+    tafPerShare: number;
+  };
+  marginSim: boolean;
 }
 
 export interface PositionLot {

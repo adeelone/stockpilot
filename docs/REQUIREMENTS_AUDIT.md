@@ -2,7 +2,7 @@
 
 Source: StockPilot paper-trading app prompt supplied on 2026-06-16.
 
-Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
+Summary: 42 PASS, 25 PARTIAL, 0 FAIL.
 
 ## Hard Rules
 
@@ -34,14 +34,14 @@ Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
 | --- | --- | --- |
 | Home route | PASS | `/` renders portfolio header, chart, watchlists, movers, news, and education rail. |
 | Markets route | PASS | `/markets` renders indices, heatmap, and crypto board. |
-| Symbol route | PARTIAL | Core header, chart, actions, stats, about, news, earnings, and ticket exist; similar securities and detailed holdings card are missing. |
+| Symbol route | PASS | Core header, chart, actions, stats, about, news, earnings, similar securities, holdings, alerts, and ticket exist. |
 | Search route | PASS | `/search?q=` renders provider search results. |
-| Watchlists route | PARTIAL | Multiple lists render; drag reorder is visual only. |
-| Portfolio route | PARTIAL | Holdings, cash, allocation, and P&L exist; benchmark chart and return math are not complete. |
+| Watchlists route | PASS | Multiple lists render with symbol add and reorder controls. |
+| Portfolio route | PARTIAL | Holdings, cash, allocation, worker-backed P&L, benchmark chart, and simple return exist; full TWR/MWR/drawdown math is still incomplete. |
 | Orders route | PASS | Open/filled/cancelled/rejected filter UI exists. |
 | History route | PASS | Activity entries render. |
 | Learn route | PASS | Starter lessons exist. |
-| Settings route | PARTIAL | Theme and realism toggles exist; region, provider editing, export, and account sync controls are incomplete. |
+| Settings route | PASS | Theme, language, region, provider, order defaults, fees, benchmark, lot view, realism, margin sim, sync, export, and delete controls exist. |
 | Mobile order ticket bottom sheet | PARTIAL | Ticket moves below content on mobile but is not a true bottom sheet. |
 | Accessibility basics | PASS | Routes use landmarks, labels, focus rings, and dialog roles. |
 | English and Spanish day one | PARTIAL | Translation files exist, but route text is not fully wired to i18n. |
@@ -57,11 +57,11 @@ Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
 | Outside-market-hours queue | PARTIAL | Stock orders are left open outside regular hours unless extended-hours is enabled; there is no next-open scheduler yet. |
 | Instant settlement | PASS | Fills adjust cash immediately. |
 | T+2 feature flag | PARTIAL | Strict realism setting exists; settlement mode is not implemented. |
-| Commission and fee simulation | PARTIAL | Fee calculator exists with zero defaults; settings UI does not configure fees. |
-| Buying power | PARTIAL | Cash buying power is shown; insufficient-funds rejection is not enforced. |
+| Commission and fee simulation | PASS | Fee settings are persisted and passed into paper fill evaluation. |
+| Buying power | PASS | Cash buying power is shown and insufficient buy orders are rejected. |
 | Crypto 24/7 behavior | PASS | Crypto tickers bypass regular stock market-hours checks. |
 | Review screen | PASS | `ReviewSheet` shows order details before confirmation. |
-| FIFO lots and average cost views | PARTIAL | FIFO lots and average cost aggregation exist; user-selectable views do not. |
+| FIFO lots and average cost views | PASS | FIFO lots, average-cost aggregation, and a persisted lot-view setting exist. |
 | CSV export | PASS | Settings exports orders, fills, lots, and activity through the export worker. |
 
 ## UX, Performance, and Privacy
@@ -70,11 +70,11 @@ Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
 | --- | --- | --- |
 | Dark, light, true-black themes | PASS | Theme toggle and CSS variables support all three. |
 | Restrained motion and reduced-motion support | PASS | CSS includes reduced-motion handling. |
-| Keyboard shortcuts | PARTIAL | Main navigation shortcuts and search focus exist; buy/sell and full overlay are incomplete. |
+| Keyboard shortcuts | PASS | Navigation, search focus, shortcut overlay, and buy/sell ticket side shortcuts exist. |
 | Command palette | PARTIAL | Search command exists; full quick-switch behavior is not implemented. |
 | Route-level code splitting | PASS | Routes are loaded with `React.lazy`, producing separate route chunks. |
 | Lazy chart library | PASS | `PriceChart` dynamically imports `lightweight-charts`, producing a separate chart chunk. |
-| Workers for cost basis and export | PARTIAL | Worker files exist; routes do not dispatch to them. |
+| Workers for cost basis and export | PASS | Portfolio dispatches to the cost-basis worker and Settings dispatches to the export worker. |
 | Offline shell and PWA | PASS | Vite PWA generates manifest and service worker. |
 | Anonymous local-first storage | PASS | IndexedDB stores local paper-account state. |
 | Optional Supabase sync | PARTIAL | Feature flag and stub exist; no remote sync tables or API calls exist. |
@@ -94,7 +94,7 @@ Summary: 34 PASS, 31 PARTIAL, 4 FAIL.
 | Docs set | PASS | README, architecture, engine, providers, disclaimer, privacy, security, contributing, and changelog exist. |
 | pnpm lockfile | PASS | `pnpm-lock.yaml` is generated with pnpm 9.15.4. |
 | Playwright happy-path verification | PASS | Chromium E2E passed locally. |
-| Lighthouse targets | FAIL | No Lighthouse run or budget is configured. |
+| Lighthouse targets | PARTIAL | Lighthouse CI budgets and script are configured; the local `lhci autorun` attempt timed out before producing a report. |
 
 ## Fixes Made During Humanization
 

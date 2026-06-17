@@ -1,5 +1,5 @@
 import { ShoppingCart } from 'lucide-react';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '../../app/store';
 import { getMarketProvider } from '../../data/providers';
 import { createOrder, evaluateOrder } from '../../engine/orderEngine';
@@ -11,7 +11,7 @@ import { ReviewSheet } from './ReviewSheet';
 
 export function OrderTicket({ ticker }: { ticker: string }) {
   const [side, setSide] = useState<OrderSide>('buy');
-  const [type, setType] = useState<OrderType>('market');
+  const [type, setType] = useState<OrderType>(useAppStore.getState().account.defaultOrderType);
   const [quantity, setQuantity] = useState(1);
   const [limitPrice, setLimitPrice] = useState(0);
   const [stopPrice, setStopPrice] = useState(0);
@@ -20,6 +20,14 @@ export function OrderTicket({ ticker }: { ticker: string }) {
   const { account, orders, fills, lots, activity, updateState } = useAppStore();
   const buyingPower = account.cash;
   const estimated = useMemo(() => quantity * (limitPrice || stopPrice || 100), [quantity, limitPrice, stopPrice]);
+
+  useEffect(() => {
+    const onSide = (event: Event) => {
+      setSide((event as CustomEvent<OrderSide>).detail);
+    };
+    window.addEventListener('stockpilot:ticket-side', onSide);
+    return () => window.removeEventListener('stockpilot:ticket-side', onSide);
+  }, []);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -43,7 +51,7 @@ export function OrderTicket({ ticker }: { ticker: string }) {
 
   async function confirm(order: Order) {
     const quote = await getMarketProvider().getQuote(order.ticker);
-    const result = evaluateOrder(order, quote);
+    const result = evaluateOrder(order, quote, account.strictRealism ? 8 : 4, account.feeConfig);
     if (!result.fill) {
       updateState({
         orders: [result.order, ...orders],

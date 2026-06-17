@@ -14,6 +14,13 @@ export function useShortcuts() {
         document.querySelector<HTMLInputElement>('[data-search-input]')?.focus();
       }
       if (event.key === '?') window.dispatchEvent(new CustomEvent('stockpilot:shortcuts'));
+      if (event.key === 'b' || event.key === 's') {
+        window.dispatchEvent(
+          new CustomEvent('stockpilot:ticket-side', {
+            detail: event.key === 'b' ? 'buy' : 'sell'
+          })
+        );
+      }
       if (event.key === 'g') {
         prefix = 'g';
         return;

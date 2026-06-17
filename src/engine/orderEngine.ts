@@ -1,6 +1,6 @@
 import type { Quote } from '../types/market';
 import type { Fill, Order, OrderSide, OrderType, TimeInForce } from '../types/trading';
-import { calculateFees, zeroFeeConfig } from './fees';
+import { calculateFees, type FeeConfig, zeroFeeConfig } from './fees';
 import { isCryptoTicker, isRegularMarketOpen } from '../lib/session';
 
 export interface OrderInput {
@@ -40,7 +40,7 @@ export function createOrder(input: OrderInput, quote: Quote): Order {
   };
 }
 
-export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4): FillResult {
+export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4, feeConfig: FeeConfig = zeroFeeConfig): FillResult {
   if (order.status !== 'open') return { order, cashDelta: 0 };
   if (!order.extendedHours && !isCryptoTicker(order.ticker) && !isRegularMarketOpen()) {
     return {
@@ -53,7 +53,7 @@ export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4): Fill
   const direction = order.side === 'buy' ? 1 : -1;
   const fillPrice = round(quote.price * (1 + direction * (slippageBps / 10000)));
   const notional = fillPrice * order.quantity;
-  const fees = calculateFees(notional, order.quantity, zeroFeeConfig);
+  const fees = calculateFees(notional, order.quantity, feeConfig);
   const fill: Fill = {
     id: `fill-${cryptoRandomId()}`,
     orderId: order.id,

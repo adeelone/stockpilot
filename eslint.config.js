@@ -18,6 +18,7 @@ export default [
         navigator: 'readonly',
         process: 'readonly',
         crypto: 'readonly',
+        Event: 'readonly',
         CustomEvent: 'readonly',
         KeyboardEvent: 'readonly',
         HTMLElement: 'readonly',
