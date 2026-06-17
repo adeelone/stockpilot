@@ -1,5 +1,13 @@
 import { openDB } from 'idb';
-import type { Account, Activity, Alert, Fill, Order, PositionLot, Watchlist } from '../../types/trading';
+import type {
+  Account,
+  Activity,
+  Alert,
+  Fill,
+  Order,
+  PositionLot,
+  Watchlist,
+} from '../../types/trading';
 
 const DB_NAME = 'stockpilot';
 const DB_VERSION = 1;
@@ -31,9 +39,9 @@ export const defaultState: PersistedState = {
     feeConfig: {
       commission: 0,
       secFeeBps: 0,
-      tafPerShare: 0
+      tafPerShare: 0,
     },
-    marginSim: false
+    marginSim: false,
   },
   orders: [],
   fills: [],
@@ -41,7 +49,7 @@ export const defaultState: PersistedState = {
   watchlists: [
     { id: 'stocks', name: 'Stocks', symbols: ['AAPL', 'MSFT', 'SPY'] },
     { id: 'crypto', name: 'Crypto', symbols: ['BTC', 'ETH'] },
-    { id: 'earnings', name: 'Earnings this week', symbols: ['AAPL', 'MSFT'] }
+    { id: 'earnings', name: 'Earnings this week', symbols: ['AAPL', 'MSFT'] },
   ],
   alerts: [],
   activity: [
@@ -50,16 +58,16 @@ export const defaultState: PersistedState = {
       type: 'deposit',
       title: 'Starter cash deposited',
       amount: 10000,
-      createdAt: new Date().toISOString()
-    }
-  ]
+      createdAt: new Date().toISOString(),
+    },
+  ],
 };
 
 async function db() {
   return openDB(DB_NAME, DB_VERSION, {
     upgrade(database) {
       database.createObjectStore('state');
-    }
+    },
   });
 }
 
@@ -75,9 +83,9 @@ export async function loadState(): Promise<PersistedState> {
       ...saved.account,
       feeConfig: {
         ...defaultState.account.feeConfig,
-        ...saved.account?.feeConfig
-      }
-    }
+        ...saved.account?.feeConfig,
+      },
+    },
   };
 }
 

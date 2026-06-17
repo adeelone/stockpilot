@@ -8,8 +8,8 @@ describe('alert evaluator', () => {
     expect(
       evaluateAlert(
         { id: 'a', ticker: 'AAPL', kind: 'above', threshold: quote.price - 1, active: true },
-        quote
-      )
+        quote,
+      ),
     ).toBe(true);
   });
 
@@ -18,8 +18,8 @@ describe('alert evaluator', () => {
     expect(
       evaluateAlert(
         { id: 'a', ticker: 'AAPL', kind: 'below', threshold: quote.price + 1, active: false },
-        quote
-      )
+        quote,
+      ),
     ).toBe(false);
   });
 });

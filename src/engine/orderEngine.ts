@@ -36,16 +36,21 @@ export function createOrder(input: OrderInput, quote: Quote): Order {
     extendedHours: input.extendedHours,
     status: 'open',
     createdAt: new Date().toISOString(),
-    estimatedCost: round(referencePrice * input.quantity)
+    estimatedCost: round(referencePrice * input.quantity),
   };
 }
 
-export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4, feeConfig: FeeConfig = zeroFeeConfig): FillResult {
+export function evaluateOrder(
+  order: Order,
+  quote: Quote,
+  slippageBps = 4,
+  feeConfig: FeeConfig = zeroFeeConfig,
+): FillResult {
   if (order.status !== 'open') return { order, cashDelta: 0 };
   if (!order.extendedHours && !isCryptoTicker(order.ticker) && !isRegularMarketOpen()) {
     return {
       order: { ...order, note: 'Queued for the next regular market session.' },
-      cashDelta: 0
+      cashDelta: 0,
     };
   }
   if (!shouldFill(order, quote)) return { order, cashDelta: 0 };
@@ -62,13 +67,13 @@ export function evaluateOrder(order: Order, quote: Quote, slippageBps = 4, feeCo
     quantity: order.quantity,
     price: fillPrice,
     fees,
-    createdAt: new Date(Date.now() + 250).toISOString()
+    createdAt: new Date(Date.now() + 250).toISOString(),
   };
 
   return {
     order: { ...order, status: 'filled', fillPrice, filledAt: fill.createdAt },
     fill,
-    cashDelta: order.side === 'buy' ? -notional - fees : notional - fees
+    cashDelta: order.side === 'buy' ? -notional - fees : notional - fees,
   };
 }
 
@@ -93,7 +98,8 @@ export function shouldFill(order: Order, quote: Quote) {
     return shouldFill({ ...order, type: 'limit' }, quote);
   }
   if (order.type === 'trailing-stop') {
-    const trigger = order.stopPrice ?? quote.previousClose * (1 - (order.trailingPercent ?? 5) / 100);
+    const trigger =
+      order.stopPrice ?? quote.previousClose * (1 - (order.trailingPercent ?? 5) / 100);
     return order.side === 'sell' ? quote.price <= trigger : quote.price >= trigger;
   }
   return false;

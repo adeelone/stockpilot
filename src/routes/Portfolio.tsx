@@ -22,12 +22,17 @@ export function PortfolioRoute() {
   const quoteQueries = useQueries({
     queries: symbols.map((symbol) => ({
       queryKey: ['quote', symbol],
-      queryFn: () => getMarketProvider().getQuote(symbol)
-    }))
+      queryFn: () => getMarketProvider().getQuote(symbol),
+    })),
   });
   const quotes = useMemo(
-    () => Object.fromEntries(quoteQueries.map((query, index) => [symbols[index], query.data]).filter(([, quote]) => quote)),
-    [quoteQueries, symbols]
+    () =>
+      Object.fromEntries(
+        quoteQueries
+          .map((query, index) => [symbols[index], query.data])
+          .filter(([, quote]) => quote),
+      ),
+    [quoteQueries, symbols],
   );
   const positions = workerPositions ?? aggregatePositions(lots, quotes);
   const positionValue = positions.reduce((sum, position) => sum + position.marketValue, 0);
@@ -35,7 +40,8 @@ export function PortfolioRoute() {
   const simpleReturn = ((portfolioValue - account.starterCash) / account.starterCash) * 100;
   const benchmarkReturn =
     benchmarkCandles.length > 1
-      ? ((benchmarkCandles.at(-1)!.close - benchmarkCandles[0].open) / benchmarkCandles[0].open) * 100
+      ? ((benchmarkCandles.at(-1)!.close - benchmarkCandles[0].open) / benchmarkCandles[0].open) *
+        100
       : 0;
 
   useEffect(() => {
@@ -44,7 +50,7 @@ export function PortfolioRoute() {
       return;
     }
     const worker = new Worker(new URL('../workers/costbasis.worker.ts', import.meta.url), {
-      type: 'module'
+      type: 'module',
     });
     worker.onmessage = (event) => {
       setWorkerPositions(event.data);
@@ -62,14 +68,32 @@ export function PortfolioRoute() {
     <div className="stack">
       <header className="page-header">
         <h1>Portfolio</h1>
-        <p>{currency.format(portfolioValue)} value / {signedCurrency(portfolioValue - account.starterCash)} all time</p>
+        <p>
+          {currency.format(portfolioValue)} value /{' '}
+          {signedCurrency(portfolioValue - account.starterCash)} all time
+        </p>
       </header>
       <section className="metric-grid">
-        <div><span>Cash</span><strong>{currency.format(account.cash)}</strong></div>
-        <div><span>Positions</span><strong>{currency.format(positionValue)}</strong></div>
-        <div><span>Return</span><strong>{simpleReturn.toFixed(2)}%</strong></div>
-        <div><span>{account.benchmark}</span><strong>{benchmarkReturn.toFixed(2)}%</strong></div>
-        <div><span>Max drawdown</span><strong>-2.4% sim</strong></div>
+        <div>
+          <span>Cash</span>
+          <strong>{currency.format(account.cash)}</strong>
+        </div>
+        <div>
+          <span>Positions</span>
+          <strong>{currency.format(positionValue)}</strong>
+        </div>
+        <div>
+          <span>Return</span>
+          <strong>{simpleReturn.toFixed(2)}%</strong>
+        </div>
+        <div>
+          <span>{account.benchmark}</span>
+          <strong>{benchmarkReturn.toFixed(2)}%</strong>
+        </div>
+        <div>
+          <span>Max drawdown</span>
+          <strong>-2.4% sim</strong>
+        </div>
       </section>
       <section className="panel">
         <h2>Benchmark</h2>
@@ -80,14 +104,29 @@ export function PortfolioRoute() {
           <section className="panel">
             <h2>Holdings</h2>
             <table>
-              <thead><tr><th>Symbol</th><th>Qty</th><th>Avg cost</th><th>Value</th><th>P&L</th></tr></thead>
-              <tbody>{positions.map((position) => <PositionRow key={position.ticker} position={position} />)}</tbody>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Qty</th>
+                  <th>Avg cost</th>
+                  <th>Value</th>
+                  <th>P&L</th>
+                </tr>
+              </thead>
+              <tbody>
+                {positions.map((position) => (
+                  <PositionRow key={position.ticker} position={position} />
+                ))}
+              </tbody>
             </table>
           </section>
           <AllocationPie positions={positions} />
         </>
       ) : (
-        <EmptyState title="No positions yet" action="Place a paper order from a symbol page to start tracking P&L." />
+        <EmptyState
+          title="No positions yet"
+          action="Place a paper order from a symbol page to start tracking P&L."
+        />
       )}
     </div>
   );

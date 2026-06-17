@@ -19,7 +19,10 @@ export function OrderTicket({ ticker }: { ticker: string }) {
   const [reviewOrder, setReviewOrder] = useState<Order | null>(null);
   const { account, orders, fills, lots, activity, updateState } = useAppStore();
   const buyingPower = account.cash;
-  const estimated = useMemo(() => quantity * (limitPrice || stopPrice || 100), [quantity, limitPrice, stopPrice]);
+  const estimated = useMemo(
+    () => quantity * (limitPrice || stopPrice || 100),
+    [quantity, limitPrice, stopPrice],
+  );
 
   useEffect(() => {
     const onSide = (event: Event) => {
@@ -42,10 +45,10 @@ export function OrderTicket({ ticker }: { ticker: string }) {
           limitPrice: limitPrice || undefined,
           stopPrice: stopPrice || undefined,
           timeInForce,
-          extendedHours: false
+          extendedHours: false,
         },
-        quote
-      )
+        quote,
+      ),
     );
   }
 
@@ -56,9 +59,14 @@ export function OrderTicket({ ticker }: { ticker: string }) {
       updateState({
         orders: [result.order, ...orders],
         activity: [
-          { id: `act-${order.id}`, type: 'order', title: `Opened ${order.type} ${order.side}`, createdAt: order.createdAt },
-          ...activity
-        ]
+          {
+            id: `act-${order.id}`,
+            type: 'order',
+            title: `Opened ${order.type} ${order.side}`,
+            createdAt: order.createdAt,
+          },
+          ...activity,
+        ],
       });
       setReviewOrder(null);
       return;
@@ -67,7 +75,7 @@ export function OrderTicket({ ticker }: { ticker: string }) {
       const rejected: Order = {
         ...result.order,
         status: 'rejected',
-        note: 'Insufficient buying power for this paper order.'
+        note: 'Insufficient buying power for this paper order.',
       };
       updateState({
         orders: [rejected, ...orders],
@@ -76,10 +84,10 @@ export function OrderTicket({ ticker }: { ticker: string }) {
             id: `act-${rejected.id}`,
             type: 'order',
             title: `Rejected ${rejected.ticker} buy`,
-            createdAt: rejected.createdAt
+            createdAt: rejected.createdAt,
           },
-          ...activity
-        ]
+          ...activity,
+        ],
       });
       setReviewOrder(null);
       return;
@@ -90,7 +98,7 @@ export function OrderTicket({ ticker }: { ticker: string }) {
       orders: [result.order, ...orders],
       fills: [result.fill, ...fills],
       lots: trade.lots,
-      activity: [trade.activity, ...activity]
+      activity: [trade.activity, ...activity],
     });
     window.dispatchEvent(new CustomEvent('stockpilot:order-status'));
     setReviewOrder(null);
@@ -98,13 +106,23 @@ export function OrderTicket({ ticker }: { ticker: string }) {
 
   return (
     <aside className="order-ticket" aria-label="Order ticket">
-      <h2><ShoppingCart size={18} aria-hidden="true" /> Trade {ticker}</h2>
+      <h2>
+        <ShoppingCart size={18} aria-hidden="true" /> Trade {ticker}
+      </h2>
       <form onSubmit={submit} noValidate>
         <div className="segmented two">
-          <button type="button" className={side === 'buy' ? 'active' : ''} onClick={() => setSide('buy')}>
+          <button
+            type="button"
+            className={side === 'buy' ? 'active' : ''}
+            onClick={() => setSide('buy')}
+          >
             Buy
           </button>
-          <button type="button" className={side === 'sell' ? 'active' : ''} onClick={() => setSide('sell')}>
+          <button
+            type="button"
+            className={side === 'sell' ? 'active' : ''}
+            onClick={() => setSide('sell')}
+          >
             Sell
           </button>
         </div>
@@ -118,16 +136,37 @@ export function OrderTicket({ ticker }: { ticker: string }) {
             <option value="trailing-stop">Trailing stop</option>
           </select>
         </label>
-        <NumberStepper label="Quantity" value={quantity} min={0.0001} step={1} onChange={setQuantity} />
+        <NumberStepper
+          label="Quantity"
+          value={quantity}
+          min={0.0001}
+          step={1}
+          onChange={setQuantity}
+        />
         {type.includes('limit') ? (
-          <NumberStepper label="Limit price" value={limitPrice} min={0} step={1} onChange={setLimitPrice} />
+          <NumberStepper
+            label="Limit price"
+            value={limitPrice}
+            min={0}
+            step={1}
+            onChange={setLimitPrice}
+          />
         ) : null}
         {type.includes('stop') ? (
-          <NumberStepper label="Stop price" value={stopPrice} min={0} step={1} onChange={setStopPrice} />
+          <NumberStepper
+            label="Stop price"
+            value={stopPrice}
+            min={0}
+            step={1}
+            onChange={setStopPrice}
+          />
         ) : null}
         <label className="field">
           <span>Time in force</span>
-          <select value={timeInForce} onChange={(event) => setTimeInForce(event.target.value as TimeInForce)}>
+          <select
+            value={timeInForce}
+            onChange={(event) => setTimeInForce(event.target.value as TimeInForce)}
+          >
             <option value="day">Day</option>
             <option value="gtc">GTC</option>
           </select>
@@ -141,7 +180,11 @@ export function OrderTicket({ ticker }: { ticker: string }) {
         <button type="submit">Review paper order</button>
       </form>
       {reviewOrder ? (
-        <ReviewSheet order={reviewOrder} onCancel={() => setReviewOrder(null)} onConfirm={() => confirm(reviewOrder)} />
+        <ReviewSheet
+          order={reviewOrder}
+          onCancel={() => setReviewOrder(null)}
+          onConfirm={() => confirm(reviewOrder)}
+        />
       ) : null}
     </aside>
   );

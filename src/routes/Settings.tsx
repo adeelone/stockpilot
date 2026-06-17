@@ -32,7 +32,10 @@ export function SettingsRoute() {
       <section className="panel settings-panel">
         <label className="field">
           <span>Theme</span>
-          <select value={account.theme} onChange={(event) => setTheme(event.target.value as typeof account.theme)}>
+          <select
+            value={account.theme}
+            onChange={(event) => setTheme(event.target.value as typeof account.theme)}
+          >
             <option value="dark">Dark</option>
             <option value="light">Light</option>
             <option value="black">True black</option>
@@ -42,7 +45,11 @@ export function SettingsRoute() {
           <span>Language</span>
           <select
             value={account.language}
-            onChange={(event) => updateState({ account: { ...account, language: event.target.value as typeof account.language } })}
+            onChange={(event) =>
+              updateState({
+                account: { ...account, language: event.target.value as typeof account.language },
+              })
+            }
           >
             <option value="en">English</option>
             <option value="es">Spanish</option>
@@ -52,7 +59,11 @@ export function SettingsRoute() {
           <span>Region</span>
           <select
             value={account.region}
-            onChange={(event) => updateState({ account: { ...account, region: event.target.value as typeof account.region } })}
+            onChange={(event) =>
+              updateState({
+                account: { ...account, region: event.target.value as typeof account.region },
+              })
+            }
           >
             <option value="US">United States</option>
             <option value="ES">Spain</option>
@@ -62,7 +73,11 @@ export function SettingsRoute() {
           <span>Data provider</span>
           <select
             value={account.provider}
-            onChange={(event) => updateState({ account: { ...account, provider: event.target.value as typeof account.provider } })}
+            onChange={(event) =>
+              updateState({
+                account: { ...account, provider: event.target.value as typeof account.provider },
+              })
+            }
           >
             <option value="mock">Mock</option>
             <option value="finnhub">Finnhub proxy</option>
@@ -74,7 +89,12 @@ export function SettingsRoute() {
           <select
             value={account.defaultOrderType}
             onChange={(event) =>
-              updateState({ account: { ...account, defaultOrderType: event.target.value as typeof account.defaultOrderType } })
+              updateState({
+                account: {
+                  ...account,
+                  defaultOrderType: event.target.value as typeof account.defaultOrderType,
+                },
+              })
             }
           >
             <option value="market">Market</option>
@@ -88,14 +108,20 @@ export function SettingsRoute() {
           <span>Benchmark</span>
           <input
             value={account.benchmark}
-            onChange={(event) => updateState({ account: { ...account, benchmark: event.target.value.toUpperCase() } })}
+            onChange={(event) =>
+              updateState({ account: { ...account, benchmark: event.target.value.toUpperCase() } })
+            }
           />
         </label>
         <label className="field">
           <span>Lot view</span>
           <select
             value={account.lotMethod}
-            onChange={(event) => updateState({ account: { ...account, lotMethod: event.target.value as typeof account.lotMethod } })}
+            onChange={(event) =>
+              updateState({
+                account: { ...account, lotMethod: event.target.value as typeof account.lotMethod },
+              })
+            }
           >
             <option value="fifo">FIFO</option>
             <option value="average">Average cost</option>
@@ -113,8 +139,8 @@ export function SettingsRoute() {
                 updateState({
                   account: {
                     ...account,
-                    feeConfig: { ...account.feeConfig, commission: Number(event.target.value) }
-                  }
+                    feeConfig: { ...account.feeConfig, commission: Number(event.target.value) },
+                  },
                 })
               }
             />
@@ -130,8 +156,8 @@ export function SettingsRoute() {
                 updateState({
                   account: {
                     ...account,
-                    feeConfig: { ...account.feeConfig, secFeeBps: Number(event.target.value) }
-                  }
+                    feeConfig: { ...account.feeConfig, secFeeBps: Number(event.target.value) },
+                  },
                 })
               }
             />
@@ -147,8 +173,8 @@ export function SettingsRoute() {
                 updateState({
                   account: {
                     ...account,
-                    feeConfig: { ...account.feeConfig, tafPerShare: Number(event.target.value) }
-                  }
+                    feeConfig: { ...account.feeConfig, tafPerShare: Number(event.target.value) },
+                  },
                 })
               }
             />
@@ -158,7 +184,9 @@ export function SettingsRoute() {
           <input
             type="checkbox"
             checked={account.educationalMode}
-            onChange={(event) => updateState({ account: { ...account, educationalMode: event.target.checked } })}
+            onChange={(event) =>
+              updateState({ account: { ...account, educationalMode: event.target.checked } })
+            }
           />
           Educational mode
         </label>
@@ -166,7 +194,9 @@ export function SettingsRoute() {
           <input
             type="checkbox"
             checked={account.strictRealism}
-            onChange={(event) => updateState({ account: { ...account, strictRealism: event.target.checked } })}
+            onChange={(event) =>
+              updateState({ account: { ...account, strictRealism: event.target.checked } })
+            }
           />
           Strict realism
         </label>
@@ -174,7 +204,9 @@ export function SettingsRoute() {
           <input
             type="checkbox"
             checked={account.marginSim}
-            onChange={(event) => updateState({ account: { ...account, marginSim: event.target.checked } })}
+            onChange={(event) =>
+              updateState({ account: { ...account, marginSim: event.target.checked } })
+            }
           />
           2x margin sim
         </label>
@@ -197,7 +229,7 @@ function csvFromWorker(rows: Record<string, unknown>[]) {
 
   return new Promise<string>((resolve) => {
     const worker = new Worker(new URL('../workers/export.worker.ts', import.meta.url), {
-      type: 'module'
+      type: 'module',
     });
     worker.onmessage = (event) => {
       resolve(event.data);

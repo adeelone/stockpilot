@@ -9,7 +9,7 @@ export function useSearch(query: string) {
   return useQuery({
     queryKey: ['search', providerName, query],
     queryFn: () => provider.search(query),
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 }
 
@@ -20,7 +20,7 @@ export function useQuote(ticker: string) {
     queryKey: ['quote', providerName, ticker],
     queryFn: () => provider.getQuote(ticker),
     refetchInterval: 5000,
-    staleTime: 4000
+    staleTime: 4000,
   });
 }
 
@@ -30,7 +30,7 @@ export function useCandles(ticker: string, timeframe: Timeframe) {
   return useQuery({
     queryKey: ['candles', providerName, ticker, timeframe],
     queryFn: () => provider.getCandles(ticker, timeframe),
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 }
 
@@ -40,7 +40,7 @@ export function useNews(ticker?: string) {
   return useQuery({
     queryKey: ['news', providerName, ticker],
     queryFn: () => provider.getNews(ticker),
-    staleTime: 300_000
+    staleTime: 300_000,
   });
 }
 
@@ -50,6 +50,6 @@ export function useCalendar(ticker?: string) {
   return useQuery({
     queryKey: ['calendar', providerName, ticker],
     queryFn: () => provider.getCalendar(ticker),
-    staleTime: 300_000
+    staleTime: 300_000,
   });
 }

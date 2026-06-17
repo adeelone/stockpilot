@@ -42,7 +42,8 @@ export function SymbolRoute() {
 
   function addAlert() {
     if (!quote) return;
-    if (alerts.some((alert) => alert.ticker === ticker && alert.kind === 'above' && alert.active)) return;
+    if (alerts.some((alert) => alert.ticker === ticker && alert.kind === 'above' && alert.active))
+      return;
     updateState({
       alerts: [
         {
@@ -50,10 +51,10 @@ export function SymbolRoute() {
           ticker,
           kind: 'above',
           threshold: quote.price * 1.05,
-          active: true
+          active: true,
         },
-        ...alerts
-      ]
+        ...alerts,
+      ],
     });
   }
 
@@ -68,31 +69,66 @@ export function SymbolRoute() {
         <PriceChart candles={candles} timeframe={timeframe} onTimeframe={setTimeframe} />
         <div className="action-row">
           <button type="button">Buy</button>
-          <button type="button" className="secondary">Sell</button>
-          <button type="button" className="icon-text" onClick={addToWatchlist}><Plus size={16} /> Watchlist</button>
-          <button type="button" className="icon-text" onClick={addAlert}><Bell size={16} /> Alert</button>
-          <button type="button" className="icon-text" onClick={() => void shareSymbol()}><Share2 size={16} /> Share</button>
+          <button type="button" className="secondary">
+            Sell
+          </button>
+          <button type="button" className="icon-text" onClick={addToWatchlist}>
+            <Plus size={16} /> Watchlist
+          </button>
+          <button type="button" className="icon-text" onClick={addAlert}>
+            <Bell size={16} /> Alert
+          </button>
+          <button type="button" className="icon-text" onClick={() => void shareSymbol()}>
+            <Share2 size={16} /> Share
+          </button>
         </div>
         <StatsGrid quote={quote} />
         {quantity > 0 ? (
           <section className="panel">
             <h2>Your position</h2>
             <dl className="meta-grid">
-              <div><dt>Quantity</dt><dd>{number.format(quantity)}</dd></div>
-              <div><dt>Average cost</dt><dd>{currency.format(totalCost / quantity)}</dd></div>
-              <div><dt>Market value</dt><dd>{currency.format(quantity * quote.price)}</dd></div>
-              <div><dt>Unrealized P&L</dt><dd>{signedCurrency(quantity * quote.price - totalCost)}</dd></div>
+              <div>
+                <dt>Quantity</dt>
+                <dd>{number.format(quantity)}</dd>
+              </div>
+              <div>
+                <dt>Average cost</dt>
+                <dd>{currency.format(totalCost / quantity)}</dd>
+              </div>
+              <div>
+                <dt>Market value</dt>
+                <dd>{currency.format(quantity * quote.price)}</dd>
+              </div>
+              <div>
+                <dt>Unrealized P&L</dt>
+                <dd>{signedCurrency(quantity * quote.price - totalCost)}</dd>
+              </div>
             </dl>
           </section>
         ) : null}
         <section className="panel">
           <h2>About</h2>
-          <p>{security?.description ?? 'Security description is unavailable from the active provider.'}</p>
+          <p>
+            {security?.description ??
+              'Security description is unavailable from the active provider.'}
+          </p>
           <dl className="meta-grid">
-            <div><dt>Sector</dt><dd>{security?.sector ?? 'N/A'}</dd></div>
-            <div><dt>Industry</dt><dd>{security?.industry ?? 'N/A'}</dd></div>
-            <div><dt>Exchange</dt><dd>{security?.exchange ?? quote.ticker}</dd></div>
-            <div><dt>HQ</dt><dd>Provider supplied</dd></div>
+            <div>
+              <dt>Sector</dt>
+              <dd>{security?.sector ?? 'N/A'}</dd>
+            </div>
+            <div>
+              <dt>Industry</dt>
+              <dd>{security?.industry ?? 'N/A'}</dd>
+            </div>
+            <div>
+              <dt>Exchange</dt>
+              <dd>{security?.exchange ?? quote.ticker}</dd>
+            </div>
+            <div>
+              <dt>HQ</dt>
+              <dd>Provider supplied</dd>
+            </div>
           </dl>
         </section>
         <section className="panel">

@@ -10,7 +10,7 @@ import {
   SearchRoute,
   SettingsRoute,
   SymbolRoute,
-  WatchlistsRoute
+  WatchlistsRoute,
 } from './lazyRoutes';
 
 export const router = createBrowserRouter([
@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
       { path: '/orders', element: <OrdersRoute /> },
       { path: '/history', element: <HistoryRoute /> },
       { path: '/learn', element: <LearnRoute /> },
-      { path: '/settings', element: <SettingsRoute /> }
-    ]
-  }
+      { path: '/settings', element: <SettingsRoute /> },
+    ],
+  },
 ]);

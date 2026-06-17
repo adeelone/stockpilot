@@ -17,8 +17,8 @@ export function useShortcuts() {
       if (event.key === 'b' || event.key === 's') {
         window.dispatchEvent(
           new CustomEvent('stockpilot:ticket-side', {
-            detail: event.key === 'b' ? 'buy' : 'sell'
-          })
+            detail: event.key === 'b' ? 'buy' : 'sell',
+          }),
         );
       }
       if (event.key === 'g') {
@@ -31,7 +31,7 @@ export function useShortcuts() {
           m: '/markets',
           p: '/portfolio',
           o: '/orders',
-          w: '/watchlists'
+          w: '/watchlists',
         };
         if (routes[event.key]) navigate(routes[event.key]);
         prefix = '';

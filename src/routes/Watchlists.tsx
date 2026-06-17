@@ -19,7 +19,7 @@ export function WatchlistsRoute() {
         symbols.splice(index, 1);
         symbols.splice(nextIndex, 0, symbol);
         return { ...list, symbols };
-      })
+      }),
     });
   }
 
@@ -31,8 +31,8 @@ export function WatchlistsRoute() {
       watchlists: watchlists.map((list) =>
         list.id === listId && !list.symbols.includes(symbol)
           ? { ...list, symbols: [...list.symbols, symbol] }
-          : list
-      )
+          : list,
+      ),
     });
     setDrafts((current) => ({ ...current, [listId]: '' }));
   }
@@ -51,10 +51,20 @@ export function WatchlistsRoute() {
               <div className="watch-row" key={symbol}>
                 <GripVertical size={16} aria-hidden="true" />
                 <Link to={`/symbol/${symbol}`}>{symbol}</Link>
-                <button type="button" className="mini-button" onClick={() => moveSymbol(list.id, symbol, -1)} aria-label={`Move ${symbol} up`}>
+                <button
+                  type="button"
+                  className="mini-button"
+                  onClick={() => moveSymbol(list.id, symbol, -1)}
+                  aria-label={`Move ${symbol} up`}
+                >
                   Up
                 </button>
-                <button type="button" className="mini-button" onClick={() => moveSymbol(list.id, symbol, 1)} aria-label={`Move ${symbol} down`}>
+                <button
+                  type="button"
+                  className="mini-button"
+                  onClick={() => moveSymbol(list.id, symbol, 1)}
+                  aria-label={`Move ${symbol} down`}
+                >
                   Down
                 </button>
               </div>
@@ -62,11 +72,15 @@ export function WatchlistsRoute() {
             <form className="inline-form" onSubmit={(event) => addSymbol(event, list.id)}>
               <input
                 value={drafts[list.id] ?? ''}
-                onChange={(event) => setDrafts((current) => ({ ...current, [list.id]: event.target.value }))}
+                onChange={(event) =>
+                  setDrafts((current) => ({ ...current, [list.id]: event.target.value }))
+                }
                 placeholder="Ticker"
                 aria-label={`Add symbol to ${list.name}`}
               />
-              <button type="submit" className="secondary icon-text"><Plus size={16} /> Add</button>
+              <button type="submit" className="secondary icon-text">
+                <Plus size={16} /> Add
+              </button>
             </form>
           </section>
         ))}
