@@ -13,3 +13,4 @@ Thumbs.db
 *.local
 *.log
 *.tsbuildinfo
+pnpm-workspace.yaml

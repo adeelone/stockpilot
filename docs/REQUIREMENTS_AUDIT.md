@@ -2,7 +2,7 @@
 
 Source: StockPilot paper-trading app prompt supplied on 2026-06-16.
 
-Summary: 42 PASS, 25 PARTIAL, 0 FAIL.
+Summary: 43 PASS, 24 PARTIAL, 0 FAIL.
 
 ## Hard Rules
 
@@ -30,21 +30,21 @@ Summary: 42 PASS, 25 PARTIAL, 0 FAIL.
 
 ## Routes and UI
 
-| Requirement                      | Status  | Notes                                                                                                                                       |
-| -------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home route                       | PASS    | `/` renders portfolio header, chart, watchlists, movers, news, and education rail.                                                          |
-| Markets route                    | PASS    | `/markets` renders indices, heatmap, and crypto board.                                                                                      |
-| Symbol route                     | PASS    | Core header, chart, actions, stats, about, news, earnings, similar securities, holdings, alerts, and ticket exist.                          |
-| Search route                     | PASS    | `/search?q=` renders provider search results.                                                                                               |
-| Watchlists route                 | PASS    | Multiple lists render with symbol add and reorder controls.                                                                                 |
-| Portfolio route                  | PARTIAL | Holdings, cash, allocation, worker-backed P&L, benchmark chart, and simple return exist; full TWR/MWR/drawdown math is still incomplete.    |
-| Orders route                     | PASS    | Open/filled/cancelled/rejected filter UI exists.                                                                                            |
-| History route                    | PASS    | Activity entries render.                                                                                                                    |
-| Learn route                      | PASS    | Starter lessons exist.                                                                                                                      |
-| Settings route                   | PASS    | Theme, language, region, provider, order defaults, fees, benchmark, lot view, realism, margin sim, sync, export, and delete controls exist. |
-| Mobile order ticket bottom sheet | PARTIAL | Ticket moves below content on mobile but is not a true bottom sheet.                                                                        |
-| Accessibility basics             | PASS    | Routes use landmarks, labels, focus rings, and dialog roles.                                                                                |
-| English and Spanish day one      | PARTIAL | Translation files exist, but route text is not fully wired to i18n.                                                                         |
+| Requirement                      | Status  | Notes                                                                                                                                                                                   |
+| -------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home route                       | PASS    | `/` renders portfolio header, chart, watchlists, movers, news, and education rail.                                                                                                      |
+| Markets route                    | PASS    | `/markets` renders indices, heatmap, and crypto board.                                                                                                                                  |
+| Symbol route                     | PASS    | Core header, chart, actions, stats, about, news, earnings, similar securities, holdings, alerts, and ticket exist.                                                                      |
+| Search route                     | PASS    | `/search?q=` renders provider search results.                                                                                                                                           |
+| Watchlists route                 | PASS    | Multiple lists render with symbol add and reorder controls.                                                                                                                             |
+| Portfolio route                  | PARTIAL | Holdings, cash, allocation, worker-backed P&L, benchmark chart, simple return, approximate money-weighted return, and max drawdown exist; full time-weighted return remains incomplete. |
+| Orders route                     | PASS    | Open/filled/cancelled/rejected filter UI exists.                                                                                                                                        |
+| History route                    | PASS    | Activity entries render.                                                                                                                                                                |
+| Learn route                      | PASS    | Starter lessons exist.                                                                                                                                                                  |
+| Settings route                   | PASS    | Theme, language, region, provider, order defaults, fees, benchmark, lot view, realism, margin sim, sync, export, and delete controls exist.                                             |
+| Mobile order ticket bottom sheet | PARTIAL | Ticket moves below content on mobile but is not a true bottom sheet.                                                                                                                    |
+| Accessibility basics             | PASS    | Routes use landmarks, labels, focus rings, and dialog roles.                                                                                                                            |
+| English and Spanish day one      | PARTIAL | Translation files exist, but route text is not fully wired to i18n.                                                                                                                     |
 
 ## Order Engine and Portfolio
 
@@ -66,20 +66,20 @@ Summary: 42 PASS, 25 PARTIAL, 0 FAIL.
 
 ## UX, Performance, and Privacy
 
-| Requirement                                  | Status  | Notes                                                                                       |
-| -------------------------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| Dark, light, true-black themes               | PASS    | Theme toggle and CSS variables support all three.                                           |
-| Restrained motion and reduced-motion support | PASS    | CSS includes reduced-motion handling.                                                       |
-| Keyboard shortcuts                           | PASS    | Navigation, search focus, shortcut overlay, and buy/sell ticket side shortcuts exist.       |
-| Command palette                              | PARTIAL | Search command exists; full quick-switch behavior is not implemented.                       |
-| Route-level code splitting                   | PASS    | Routes are loaded with `React.lazy`, producing separate route chunks.                       |
-| Lazy chart library                           | PASS    | `PriceChart` dynamically imports `lightweight-charts`, producing a separate chart chunk.    |
-| Workers for cost basis and export            | PASS    | Portfolio dispatches to the cost-basis worker and Settings dispatches to the export worker. |
-| Offline shell and PWA                        | PASS    | Vite PWA generates manifest and service worker.                                             |
-| Anonymous local-first storage                | PASS    | IndexedDB stores local paper-account state.                                                 |
-| Optional Supabase sync                       | PARTIAL | Feature flag and stub exist; no remote sync tables or API calls exist.                      |
-| Delete all data                              | PASS    | Settings calls the local data deletion flow.                                                |
-| No third-party analytics by default          | PASS    | No analytics library is installed or enabled.                                               |
+| Requirement                                  | Status  | Notes                                                                                                |
+| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| Dark, light, true-black themes               | PASS    | Theme toggle and CSS variables support all three.                                                    |
+| Restrained motion and reduced-motion support | PASS    | CSS includes reduced-motion handling.                                                                |
+| Keyboard shortcuts                           | PASS    | Navigation, search focus, shortcut overlay, and buy/sell ticket side shortcuts exist.                |
+| Command palette                              | PASS    | Ctrl/Cmd+K opens a searchable quick switcher for routes and securities, including pasted quote URLs. |
+| Route-level code splitting                   | PASS    | Routes are loaded with `React.lazy`, producing separate route chunks.                                |
+| Lazy chart library                           | PASS    | `PriceChart` dynamically imports `lightweight-charts`, producing a separate chart chunk.             |
+| Workers for cost basis and export            | PASS    | Portfolio dispatches to the cost-basis worker and Settings dispatches to the export worker.          |
+| Offline shell and PWA                        | PASS    | Vite PWA generates manifest and service worker.                                                      |
+| Anonymous local-first storage                | PASS    | IndexedDB stores local paper-account state.                                                          |
+| Optional Supabase sync                       | PARTIAL | Feature flag and stub exist; no remote sync tables or API calls exist.                               |
+| Delete all data                              | PASS    | Settings calls the local data deletion flow.                                                         |
+| No third-party analytics by default          | PASS    | No analytics library is installed or enabled.                                                        |
 
 ## Tooling, Docs, and Repo Hygiene
 

@@ -154,6 +154,36 @@ main {
   color: var(--text);
 }
 
+.command-modal {
+  display: grid;
+  gap: 14px;
+}
+
+.modal-command {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.command-results {
+  display: grid;
+  gap: 8px;
+  max-height: min(60vh, 520px);
+  overflow: auto;
+}
+
+.command-result {
+  display: grid;
+  min-height: auto;
+  padding: 12px;
+  text-align: left;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.command-result small {
+  color: var(--muted);
+}
+
 kbd {
   color: var(--muted);
 }

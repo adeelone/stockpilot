@@ -7,6 +7,12 @@ import { EmptyState } from '../components/common/EmptyState';
 import { PositionRow } from '../components/trading/PositionRow';
 import { getMarketProvider } from '../data/providers';
 import { aggregatePositions } from '../engine/costBasis';
+import {
+  benchmarkReturn,
+  maxDrawdown,
+  moneyWeightedReturn,
+  simpleReturn,
+} from '../engine/performance';
 import { useCandles } from '../hooks/useMarket';
 import { currency, signedCurrency } from '../lib/format';
 import type { Timeframe } from '../types/market';
@@ -17,6 +23,7 @@ export function PortfolioRoute() {
   const [workerPositions, setWorkerPositions] = useState<Position[] | null>(null);
   const account = useAppStore((state) => state.account);
   const lots = useAppStore((state) => state.lots);
+  const activity = useAppStore((state) => state.activity);
   const { data: benchmarkCandles = [] } = useCandles(account.benchmark, timeframe);
   const symbols = useMemo(() => [...new Set(lots.map((lot) => lot.ticker))], [lots]);
   const quoteQueries = useQueries({
@@ -37,12 +44,10 @@ export function PortfolioRoute() {
   const positions = workerPositions ?? aggregatePositions(lots, quotes);
   const positionValue = positions.reduce((sum, position) => sum + position.marketValue, 0);
   const portfolioValue = account.cash + positionValue;
-  const simpleReturn = ((portfolioValue - account.starterCash) / account.starterCash) * 100;
-  const benchmarkReturn =
-    benchmarkCandles.length > 1
-      ? ((benchmarkCandles.at(-1)!.close - benchmarkCandles[0].open) / benchmarkCandles[0].open) *
-        100
-      : 0;
+  const portfolioReturn = simpleReturn(portfolioValue, account.starterCash);
+  const benchmarkMove = benchmarkReturn(benchmarkCandles);
+  const moneyWeighted = moneyWeightedReturn(portfolioValue, activity, account.starterCash);
+  const drawdown = maxDrawdown(benchmarkCandles);
 
   useEffect(() => {
     if (lots.length === 0 || Object.keys(quotes).length === 0 || typeof Worker === 'undefined') {
@@ -84,15 +89,19 @@ export function PortfolioRoute() {
         </div>
         <div>
           <span>Return</span>
-          <strong>{simpleReturn.toFixed(2)}%</strong>
+          <strong>{portfolioReturn.toFixed(2)}%</strong>
         </div>
         <div>
           <span>{account.benchmark}</span>
-          <strong>{benchmarkReturn.toFixed(2)}%</strong>
+          <strong>{benchmarkMove.toFixed(2)}%</strong>
         </div>
         <div>
           <span>Max drawdown</span>
-          <strong>-2.4% sim</strong>
+          <strong>{drawdown.toFixed(2)}%</strong>
+        </div>
+        <div>
+          <span>Money-weighted</span>
+          <strong>{moneyWeighted.toFixed(2)}%</strong>
         </div>
       </section>
       <section className="panel">
